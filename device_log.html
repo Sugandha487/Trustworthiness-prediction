@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Device Trust Log</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: center; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Device Trust Log</h1>
+    <table>
+        <tr>
+            <th>IP Address</th>
+            <th>Failed Attempts</th>
+            <th>Login Frequency</th>
+            <th>Trust Status</th>
+        </tr>
+        {% for ip, info in device_log.items() %}
+        <tr>
+            <td>{{ ip }}</td>
+            <td>{{ info.failed_attempts }}</td>
+            <td>{{ info.login_frequency }}</td>
+            <td>{{ 'Trusted' if info.failed_attempts<=50 else 'Untrusted' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
